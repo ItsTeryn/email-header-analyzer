@@ -35,7 +35,6 @@ python main.py samples/sample1.txt
 Run the clean sample to see a clean result:
 ```
 python main.py samples/clean.txt
-    - This one will show a clean verdict.
 ```
 If on Windows (using GitBash) use 'python' instead of 'python3'.
 
