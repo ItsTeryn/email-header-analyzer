@@ -1,10 +1,8 @@
 # Email Header Analyzer
 
 This tool reads a raw email header and flags any signs of phishing. It traces the path it took,
-checks the sender authentication, and even made it print in color-coded results so it is easier
+checks the sender authentication, and prints in color-coded results so it is easier
 to see at a glance. 
-
-![Phishing](screenshots/phishing-flag.png)
 
 ## What it Does
 - Pulls key header fields
@@ -17,7 +15,7 @@ to see at a glance.
     - Reply-To mismatch
     - Message-ID domain mismatch
     - Failed authentication
-    - Pressure/urgency words (added filter for "act now", "verify immediately", "account suspended")
+    - Pressure/urgency words (added filter for "urgent", "locked", "verify")
 - Prints verdicts color-coded.
 
 ## Install
@@ -30,13 +28,16 @@ pip install -r requirements.txt
 ```
 
 ## Usage
+Run the phishing sample to see a flagged result:
 ```
 python main.py samples/sample1.txt
-    - This one will show a flagged example.
-
+```
+Run the clean sample to see a clean result:
+```
 python main.py samples/clean.txt
     - This one will show a clean verdict.
 ```
+If on Windows (using GitBash) use 'python' instead of 'python3'.
 
 ## Example Output
 Phishing, flagged: 
@@ -46,8 +47,10 @@ Clean, passes
 ![Clean](screenshots/clean-flag.png)
 
 ## Known Limits
-Spam is not phishing. Real marketed emails can trip flags. 
-IPv6 hops shown as (unknown). 
+- Spam is not phishing
+    I used real marketing email from my personal mailbox that came from my spam folder. It passed SPF, DKIM, and DMARC, but still got flagged. Causes that I found: sibiling domains. Companies that have more than one domain.
+- All flags count the same, weighted risk scoring will fix this (WIP)
+- Does not check DNS yet, just reads the provider's results. (WIP)       
 
 ## Roadmap
 - [ ] Risk Scores
