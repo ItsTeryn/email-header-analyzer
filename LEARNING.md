@@ -16,5 +16,5 @@
 ##
 - I created the hops.py file to trace the servers the email passes through from start to finish. 
 - I learned that using regular expression (re) can pull server names and IPs. 
-- I learned while creating the hops.py, that the Recieved Lines stack with the newest on top, I swapped those to see where the email originated, so it's easier to read. 
+- I learned while creating the hops.py, that the Received Lines stack with the newest on top, I swapped those to see where the email originated, so it's easier to read. 
 - During this process, I read to use '&' at the end of using a mousepad command. I learned that using '&' runs the program in the background so it doesn't get stuck. 
